@@ -1,0 +1,33 @@
+name: Pack WC Game Images
+on:
+  workflow_dispatch:
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pull all images
+        run: |
+          docker pull sisobobo/wc_game_server:1.0
+          docker pull sisobobo/wc_game_web:1.0
+          docker pull sisobobo/wc_game:1.0
+      - name: Save images
+        run: |
+          docker save -o wc_game_server.tar sisobobo/wc_game_server:1.0
+          docker save -o wc_game_web.tar sisobobo/wc_game_web:1.0
+          docker save -o wc_game.tar sisobobo/wc_game:1.0
+      - name: Upload server image
+        uses: actions/upload-artifact@v4
+        with:
+          name: wc_game_server
+          path: wc_game_server.tar
+      - name: Upload web image
+        uses: actions/upload-artifact@v4
+        with:
+          name: wc_game_web
+          path: wc_game_web.tar
+      - name: Upload mobile image
+        uses: actions/upload-artifact@v4
+        with:
+          name: wc_game_mobile
+          path: wc_game.tar
+
